@@ -1,6 +1,8 @@
 # Reuse
 
-Reuse is the default; new code needs a reason. This skill makes that rule executable: search for existing work before writing anything, refuse code whose licence or provenance does not check out, integrate what you find without breaking either side, and report exactly what was reused.
+Reuse means taking code someone already published on GitHub and adapting it. This skill makes that the first move: find the implementation of the thing you need, copy its files into the project, and edit them until they fit. Writing from a blank file is the exception, and it needs a reason that names what was found and why it could not be used.
+
+The licence is checked once, before anything is copied, and it can refuse a candidate. The result is one line saying what was taken.
 
 ## Install
 
@@ -16,16 +18,15 @@ git clone https://github.com/Abdullah-Dawoud/reuse ~/.claude/skills/reuse
 
 ## Use
 
-Type `/reuse`, or just start building something. The skill loads itself before implementation, when choosing between libraries or templates, and when something is about to be rewritten that already exists.
+Type `/reuse`, or just start building something. The skill loads before implementation, when a feature, page or component is being added, and when something is about to be rewritten that already exists.
 
-## What it enforces
+## Example
 
-- One search order, from code already in the project down to a new implementation.
-- Five outcomes: adopt, adapt, isolate, replace, build.
-- A provenance gate and a licence allowlist (MIT, Apache-2.0, BSD, ISC, 0BSD, MPL-2.0, Unlicense, CC0) before anything is copied.
-- A mandatory report: what was searched, what was reused, what was rejected, what was verified, and what remains unverified.
+Asked for a login page, it searches GitHub code search for a real one (`login`, `signIn`, `LoginForm`, `auth`, with the project's language), opens the repositories, and takes the files from the closest fit: the form, its validation, its styles, its tests. It rewrites the imports and props to match the project, checks the licence before copying, and closes with one line:
 
-Nothing is assumed about language, framework or stack.
+> Reused: `LoginForm` and `useAuthForm` from github.com/owner/repo@a1b2c3d (MIT), adapted to the project's auth store.
+
+When every candidate is refused on licence, or nothing exists for that capability, it writes the page and says which repositories it found and why they did not fit.
 
 ## Licence
 
