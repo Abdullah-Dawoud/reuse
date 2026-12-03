@@ -2,7 +2,7 @@
 
 Reuse means taking code someone already published on GitHub and adapting it. This skill makes that the first move: find the implementation of the thing you need, copy its files into the project, and edit them until they fit. Writing from a blank file is the exception, and it needs a reason that names what was found and why it could not be used.
 
-The licence is checked once, before anything is copied, and it can refuse a candidate. The result is one line saying what was taken.
+The licence is checked on every block, before it is copied, and it can refuse that block. The result is one line per block saying where it came from and what was taken.
 
 ## Where it pays off
 
