@@ -2,15 +2,24 @@
 
 Reuse means taking code someone already published on GitHub and adapting it. This skill makes that the first move: find the implementation of the thing you need, copy its files into the project, and edit them until they fit. Writing from a blank file is the exception, and it needs a reason that names what was found and why it could not be used.
 
-The licence is checked on every block, before it is copied, and it can refuse that block. The result is one line per block saying where it came from and what was taken.
+![How reuse works](assets/flow.svg)
 
-## Where it pays off
+## The idea
 
-Best on work that already exists in a hundred repositories: sign-in, cart and checkout, data tables, dashboards, forms and validation, file uploads, calendars, chat. On that work you end up with the whole thing instead of a minimal version of it, and you did not write it.
+No single repository fits a project whole. One has the part that is genuinely good, and the rest is not what you need. So reuse works block by block: for each thing the project needs, it finds the repositories that already do it, reads them, and takes the one block that fits best, from whichever repository that is. Blocks that came from different places are merged into the project and then adapted until they read as one project instead of a patchwork.
 
-It does not help when the capability is novel, when the design is what is being sold, or when every candidate is refused on licence. It also does not remove the need to read what you copied.
+GitHub is treated as the library. The search is code search over what exists today, not a list of known projects, so the source is whatever implements the need best.
 
-Its second job is legal: on client work the licence check is what keeps GPL code out of a product someone paid for.
+## How a run works
+
+1. **Break the work into blocks.** The parts the project needs, one at a time.
+2. **Search for each block.** Code search across repositories that already implement it, then opened and read, not skimmed from the result list.
+3. **Choose the block, not the repository.** The closest block wins, even when the rest of that repository is not wanted.
+4. **Check the licence, on that block, before it is copied.** It can refuse the block, and then the next candidate is taken. This step is what keeps code that cannot be used in a product out of one, and it is not skippable.
+5. **Merge and adapt.** Imports, naming, markup and styles are rewritten to the project's own, so the block belongs to the project instead of sitting in it.
+6. **Report.** One line per block: where it came from, the commit, the licence, and what changed.
+
+When nothing usable exists, or every candidate is refused on licence, the block is written and the report names the repositories that were found and why they did not fit.
 
 ## Install
 
@@ -26,15 +35,7 @@ git clone https://github.com/Abdullah-Dawoud/reuse <skills-directory>/reuse
 
 ## Use
 
-Type `/reuse`, or just start building something. The skill loads before implementation, when a feature, page or component is being added, and when something is about to be rewritten that already exists.
-
-## Example
-
-Asked for a login page, it searches GitHub code search for a real one (`login`, `signIn`, `LoginForm`, `auth`, with the project's language), opens the repositories, and takes the files from the closest fit: the form, its validation, its styles, its tests. It rewrites the imports and props to match the project, checks the licence before copying, and closes with one line:
-
-> Reused: `LoginForm` and `useAuthForm` from github.com/owner/repo@a1b2c3d (MIT), adapted to the project's auth store.
-
-When every candidate is refused on licence, or nothing exists for that capability, it writes the page and says which repositories it found and why they did not fit.
+Type `/reuse`, or just start building something. The skill loads before implementation, when something is being added, and when something is about to be rewritten that already exists.
 
 ## Licence
 
