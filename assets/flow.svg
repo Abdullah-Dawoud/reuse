@@ -11,6 +11,7 @@
     .big { fill: #2f5d4e; font-size: 13px; font-weight: 600; }
   </style>
 
+  <rect x="0" y="0" width="900" height="400" fill="#fbfaf6"/>
   <text class="cap" x="40" y="34">Repositories</text>
 
   <g>
