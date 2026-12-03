@@ -4,6 +4,14 @@ Reuse means taking code someone already published on GitHub and adapting it. Thi
 
 The licence is checked once, before anything is copied, and it can refuse a candidate. The result is one line saying what was taken.
 
+## Where it pays off
+
+Best on work that already exists in a hundred repositories: sign-in, cart and checkout, data tables, dashboards, forms and validation, file uploads, calendars, chat. On that work it is the difference between a day and an hour.
+
+It does not help when the capability is novel, when the design is what is being sold, or when every candidate is refused on licence. It also does not remove the need to read what you copied.
+
+Its second job is legal: on client work the licence check is what keeps GPL code out of a product someone paid for.
+
 ## Install
 
 ```bash
