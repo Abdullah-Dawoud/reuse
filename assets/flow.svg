@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="Repositories on the left, one block taken from each, merged into one project on the right">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .card { fill: #f7f4ed; stroke: #ded7c7; stroke-width: 1.5; }
+    .blk { fill: #ece6d8; }
+    .hot { fill: #2f5d4e; }
+    .cap { fill: #6f6a5e; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; }
+    .sub { fill: #9a9484; font-size: 12px; }
+    .ln { stroke: #c9c2b1; stroke-width: 1.5; fill: none; }
+    .ar { stroke: #2f5d4e; stroke-width: 1.8; fill: none; }
+    .big { fill: #2f5d4e; font-size: 13px; font-weight: 600; }
+  </style>
+
+  <text class="cap" x="40" y="34">Repositories</text>
+
+  <g>
+    <rect class="card" x="40" y="52" width="186" height="86" rx="10"/>
+    <rect class="blk" x="56" y="76" width="30" height="30" rx="5"/>
+    <rect class="blk" x="94" y="76" width="30" height="30" rx="5"/>
+    <rect class="hot" x="132" y="76" width="30" height="30" rx="5"/>
+    <rect class="blk" x="170" y="76" width="30" height="30" rx="5"/>
+    <text class="sub" x="56" y="126">owner / repo-a</text>
+
+    <rect class="card" x="40" y="156" width="186" height="86" rx="10"/>
+    <rect class="hot" x="56" y="180" width="30" height="30" rx="5"/>
+    <rect class="blk" x="94" y="180" width="30" height="30" rx="5"/>
+    <rect class="blk" x="132" y="180" width="30" height="30" rx="5"/>
+    <rect class="blk" x="170" y="180" width="30" height="30" rx="5"/>
+    <text class="sub" x="56" y="230">owner / repo-b</text>
+
+    <rect class="card" x="40" y="260" width="186" height="86" rx="10"/>
+    <rect class="blk" x="56" y="284" width="30" height="30" rx="5"/>
+    <rect class="blk" x="94" y="284" width="30" height="30" rx="5"/>
+    <rect class="blk" x="132" y="284" width="30" height="30" rx="5"/>
+    <rect class="hot" x="170" y="284" width="30" height="30" rx="5"/>
+    <text class="sub" x="56" y="334">owner / repo-c</text>
+  </g>
+
+  <path class="ar" d="M236 95 C 304 95, 304 181, 364 181"/>
+  <path class="ar" d="M236 199 C 304 199, 304 221, 364 221"/>
+  <path class="ar" d="M236 303 C 304 303, 304 261, 364 261"/>
+
+  <g>
+    <text class="cap" x="372" y="34">One block from each</text>
+    <rect class="hot" x="372" y="164" width="34" height="34" rx="6"/>
+    <rect class="hot" x="372" y="204" width="34" height="34" rx="6"/>
+    <rect class="hot" x="372" y="244" width="34" height="34" rx="6"/>
+    <path class="ln" d="M418 181 L 436 181"/>
+    <path class="ln" d="M418 221 L 436 221"/>
+    <path class="ln" d="M418 261 L 436 261"/>
+    <text class="sub" x="446" y="186">licence checked</text>
+    <text class="sub" x="446" y="226">kept as it is</text>
+    <text class="sub" x="446" y="266">or refused, next one</text>
+  </g>
+
+  <path class="ar" d="M576 221 L 620 221"/>
+  <path class="ar" d="M612 214 L 620 221 L 612 228"/>
+
+  <g>
+    <text class="cap" x="644" y="34">One project</text>
+    <rect class="card" x="644" y="120" width="216" height="204" rx="12"/>
+    <rect class="hot" x="668" y="150" width="76" height="26" rx="5"/>
+    <rect class="hot" x="668" y="186" width="168" height="26" rx="5"/>
+    <rect class="hot" x="668" y="222" width="112" height="26" rx="5"/>
+    <rect class="hot" x="668" y="258" width="168" height="26" rx="5"/>
+    <text class="sub" x="668" y="306">adapted to one set of tokens</text>
+  </g>
+</svg>
