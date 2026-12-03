@@ -11,6 +11,12 @@ The unit is not the repository. It is the block: one self-contained piece with a
 
 The work is to take the best block for each need, from wherever it lives, and make them fit. Writing from a blank file is the exception, and it needs a reason.
 
+## When not to
+
+If the need is small enough to write in one file, write it. A search, three repositories read and a licence check cost more than the block is worth when the block is a hundred lines of plain code that the project would have written anyway.
+
+Reuse pays where the thing already exists in many repositories and rebuilding it would take real time: a flow, a form, a table, a layout, a piece of infrastructure that has been solved a thousand times. It does not pay on the small, the novel, or the one-off.
+
 ## Search several repositories
 
 The first move on any new piece of work is a search, run once per need, not once per project.
@@ -55,6 +61,31 @@ The check runs on each block, when you settle on it, before you copy it, and it 
 
 While the files are open, read them for what should not ship: keys or tokens, eval, unsanitised HTML, requests to unknown hosts, install hooks. Never reuse a secret you find, and hold any new dependency to the same check.
 
+## Run it before the report
+
+Start the project and go through what you built before writing anything down. A block that was never executed was not reused, it was pasted.
+
+Some of the floor below only shows when it runs: a crash on a malformed request, a cookie without Secure, a 500 where a 404 belonged, a total that changes at checkout.
+
+## Security floor
+
+A block is the part someone already solved. What no repository solves for you is the project's own floor, and it is checked after the blocks are in, against the whole project, not against each block.
+
+This is the one place where named checks earn their place, because a missing one is not a style problem.
+
+- No key, token or password in the code or the repository. The session secret is random per deployment and read from the environment, never a literal that ships.
+- A fresh session identifier on login, logout and any privilege change. The cookie is HttpOnly, Secure and SameSite.
+- Requests that change state carry a token the server verifies, and the check fails closed when it is missing.
+- Every request is authorised on the server by the session, never by what the client sent. An identifier in a URL or body is not proof that the caller may see that object: another user's record must not be reachable by guessing a phone number, an order number or an id, and the response must not reveal whether it exists.
+- Rate-limit the endpoints that can be guessed: login, reset, coupon, anything that takes a code.
+- Everything the client sends is validated on the server, and prices, totals, discounts and permissions are recomputed there. A number that arrives from the browser is a claim, not a fact.
+- Output is escaped for where it lands, and markup built from data is not built by concatenation.
+- Nothing the user typed reaches a query, a shell, a path or an eval unescaped.
+- Malformed input returns an error, never a crash: bad encoding, bad cookie, wrong type, oversized body.
+- No debug output, stack traces or internal paths in a response.
+
+A block that fails any of these is fixed before it is reported, or replaced. The floor is checked once the project runs, not read off the diff.
+
 ## When you write it yourself
 
 Write a block yourself only when the search and the licence check leave nothing usable, and say so in one sentence naming what you found and why it could not be used.
@@ -63,4 +94,4 @@ Reasons that hold: nothing exists for this capability; every candidate refused o
 
 ## Report
 
-One line per block, at the end, saying where it came from, the commit, the licence, and what you changed to make it fit. That list is the whole report: no table, no account of the searches, no list of what you rejected.
+One line per block, at the end, saying where it came from, the commit, the licence, and what you changed to make it fit. Then one line for the security floor: what it found and what was fixed. That is the whole report: no table, no account of the searches, no list of what you rejected.
