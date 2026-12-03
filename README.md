@@ -22,6 +22,7 @@ That installs the skill into your agent's skills directory (add `-g` to install 
 
 ```bash
 git clone https://github.com/Abdullah-Dawoud/reuse <skills-directory>/reuse
+```
 
 ## Use
 
