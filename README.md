@@ -37,6 +37,8 @@ npx skills add Abdullah-Dawoud/reuse --skill reuse
 
 Run `npx skills add Abdullah-Dawoud/reuse` without `--skill` to see both versions and pick what to add. Add `-g` to install for all projects instead of the current one. Install one version, not both.
 
+Nothing runs at install time: the installer only copies the skill's files from this repository. You can read [skills/reuse/SKILL.md](skills/reuse/SKILL.md) before installing.
+
 ## Lite version
 
 Lite does the same work (finds open-source projects on GitHub, converts them into small blocks, extracts the parts the project needs, adapts them) but skips the licence check and the notices file. That makes it faster and cheaper. The price: it does not verify that the code it uses allows this, so the result is NOT safe to sell or distribute. Use it for local work and experiments. It prints a warning saying so.
