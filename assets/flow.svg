@@ -1,69 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="Repositories on the left, one block taken from each, merged into one project on the right">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="Many repositories on the left, one block taken from each, merged and checked into one project on the right">
+  <defs>
+  </defs>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-    .card { fill: #f7f4ed; stroke: #ded7c7; stroke-width: 1.5; }
-    .blk { fill: #ece6d8; }
-    .hot { fill: #2f5d4e; }
-    .cap { fill: #6f6a5e; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; }
+    .cap { fill: #6f6a5e; font-size: 12.5px; letter-spacing: .08em; }
     .sub { fill: #9a9484; font-size: 12px; }
-    .ln { stroke: #c9c2b1; stroke-width: 1.5; fill: none; }
-    .ar { stroke: #2f5d4e; stroke-width: 1.8; fill: none; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; fill: #9a9484; }
+    .card { fill: #fbf9f3; stroke: #ded7c7; stroke-width: 1.5; }
+    .shade { fill: #d9d1bd; opacity: .32; }
+    .blk { fill: #ece6d8; }
+    .ar { stroke: #2f5d4e; stroke-width: 1.7; fill: none; opacity: .85; }
     .big { fill: #2f5d4e; font-size: 13px; font-weight: 600; }
   </style>
 
-  <rect x="0" y="0" width="900" height="400" fill="#fbfaf6"/>
-  <text class="cap" x="40" y="34">Repositories</text>
+  <rect width="900" height="400" fill="#fbf9f3"/>
+
+  <text class="cap" x="40" y="34">REPOSITORIES</text>
+  <text class="cap" x="372" y="34">ONE BLOCK FROM EACH</text>
+  <text class="cap" x="644" y="34">ONE PROJECT</text>
 
   <g>
-    <rect class="card" x="40" y="52" width="186" height="86" rx="10"/>
-    <rect class="blk" x="56" y="76" width="30" height="30" rx="5"/>
-    <rect class="blk" x="94" y="76" width="30" height="30" rx="5"/>
-    <rect class="hot" x="132" y="76" width="30" height="30" rx="5"/>
-    <rect class="blk" x="170" y="76" width="30" height="30" rx="5"/>
-    <text class="sub" x="56" y="126">owner / repo-a</text>
+    <rect class="shade" x="44" y="56" width="190" height="92" rx="12"/>
+    <rect class="card" x="40" y="52" width="190" height="92" rx="12"/>
+    <rect class="blk" x="58" y="72" width="30" height="30" rx="6"/>
+    <rect class="blk" x="98" y="72" width="30" height="30" rx="6"/>
+    <rect x="134" y="68" width="38" height="38" rx="9" fill="none" stroke="#2f5d4e" stroke-width="1.4" opacity=".45"/>
+    <rect x="138" y="72" width="30" height="30" rx="6" fill="#2f5d4e"/>
+    <rect class="blk" x="178" y="72" width="30" height="30" rx="6"/>
+    <text class="mono" x="58" y="128">owner/repo-a</text>
 
-    <rect class="card" x="40" y="156" width="186" height="86" rx="10"/>
-    <rect class="hot" x="56" y="180" width="30" height="30" rx="5"/>
-    <rect class="blk" x="94" y="180" width="30" height="30" rx="5"/>
-    <rect class="blk" x="132" y="180" width="30" height="30" rx="5"/>
-    <rect class="blk" x="170" y="180" width="30" height="30" rx="5"/>
-    <text class="sub" x="56" y="230">owner / repo-b</text>
+    <rect class="shade" x="44" y="163" width="190" height="92" rx="12"/>
+    <rect class="card" x="40" y="158" width="190" height="92" rx="12"/>
+    <rect x="54" y="174" width="38" height="38" rx="9" fill="none" stroke="#2f5d4e" stroke-width="1.4" opacity=".45"/>
+    <rect x="58" y="178" width="30" height="30" rx="6" fill="#2f5d4e"/>
+    <rect class="blk" x="98" y="178" width="30" height="30" rx="6"/>
+    <rect class="blk" x="138" y="178" width="30" height="30" rx="6"/>
+    <rect class="blk" x="178" y="178" width="30" height="30" rx="6"/>
+    <text class="mono" x="58" y="234">owner/repo-b</text>
 
-    <rect class="card" x="40" y="260" width="186" height="86" rx="10"/>
-    <rect class="blk" x="56" y="284" width="30" height="30" rx="5"/>
-    <rect class="blk" x="94" y="284" width="30" height="30" rx="5"/>
-    <rect class="blk" x="132" y="284" width="30" height="30" rx="5"/>
-    <rect class="hot" x="170" y="284" width="30" height="30" rx="5"/>
-    <text class="sub" x="56" y="334">owner / repo-c</text>
+    <rect class="shade" x="44" y="269" width="190" height="92" rx="12"/>
+    <rect class="card" x="40" y="264" width="190" height="92" rx="12"/>
+    <rect class="blk" x="58" y="284" width="30" height="30" rx="6"/>
+    <rect class="blk" x="98" y="284" width="30" height="30" rx="6"/>
+    <rect class="blk" x="138" y="284" width="30" height="30" rx="6"/>
+    <rect x="174" y="280" width="38" height="38" rx="9" fill="none" stroke="#2f5d4e" stroke-width="1.4" opacity=".45"/>
+    <rect x="178" y="284" width="30" height="30" rx="6" fill="#2f5d4e"/>
+    <text class="mono" x="58" y="340">owner/repo-c</text>
   </g>
 
-  <path class="ar" d="M236 95 C 304 95, 304 181, 364 181"/>
-  <path class="ar" d="M236 199 C 304 199, 304 221, 364 221"/>
-  <path class="ar" d="M236 303 C 304 303, 304 261, 364 261"/>
+  <path class="ar" d="M240 87 C 320 87, 320 181, 364 181"/>
+  <path class="ar" d="M240 199 C 320 199, 320 221, 364 221"/>
+  <path class="ar" d="M240 303 C 320 303, 320 261, 364 261"/>
+  <circle cx="240" cy="87" r="3" fill="#2f5d4e"/>
+  <circle cx="240" cy="199" r="3" fill="#2f5d4e"/>
+  <circle cx="240" cy="303" r="3" fill="#2f5d4e"/>
 
   <g>
-    <text class="cap" x="372" y="34">One block from each</text>
-    <rect class="hot" x="372" y="164" width="34" height="34" rx="6"/>
-    <rect class="hot" x="372" y="204" width="34" height="34" rx="6"/>
-    <rect class="hot" x="372" y="244" width="34" height="34" rx="6"/>
-    <path class="ln" d="M418 181 L 436 181"/>
-    <path class="ln" d="M418 221 L 436 221"/>
-    <path class="ln" d="M418 261 L 436 261"/>
-    <text class="sub" x="446" y="186">licence checked</text>
-    <text class="sub" x="446" y="226">kept as it is</text>
-    <text class="sub" x="446" y="266">or refused, next one</text>
+    <rect x="366" y="158" width="46" height="46" rx="11" fill="none" stroke="#2f5d4e" stroke-width="1.3" opacity=".3"/>
+    <rect x="370" y="162" width="38" height="38" rx="9" fill="#2f5d4e"/>
+    <rect x="370" y="202" width="38" height="38" rx="9" fill="#2f5d4e"/>
+    <rect x="370" y="242" width="38" height="38" rx="9" fill="#2f5d4e"/>
+    <path class="ar" d="M424 181 L 442 181"/>
+    <path class="ar" d="M424 221 L 442 221"/>
+    <path class="ar" d="M424 261 L 442 261"/>
+    <text class="sub" x="452" y="186">licence checked</text>
+    <text class="sub" x="452" y="226">kept as it is</text>
+    <text class="sub" x="452" y="266">or refused, next one</text>
   </g>
 
-  <path class="ar" d="M576 221 L 620 221"/>
-  <path class="ar" d="M612 214 L 620 221 L 612 228"/>
+  <path class="ar" d="M596 221 L 632 221"/>
+  <path d="M624 214 L 634 221 L 624 228" fill="#2f5d4e"/>
 
   <g>
-    <text class="cap" x="644" y="34">One project</text>
-    <rect class="card" x="644" y="120" width="216" height="204" rx="12"/>
-    <rect class="hot" x="668" y="150" width="76" height="26" rx="5"/>
-    <rect class="hot" x="668" y="186" width="168" height="26" rx="5"/>
-    <rect class="hot" x="668" y="222" width="112" height="26" rx="5"/>
-    <rect class="hot" x="668" y="258" width="168" height="26" rx="5"/>
-    <text class="sub" x="668" y="306">adapted to one set of tokens</text>
+    <rect class="shade" x="648" y="116" width="216" height="236" rx="14"/>
+    <rect class="card" x="644" y="112" width="216" height="236" rx="14"/>
+    <rect x="666" y="144" width="80" height="26" rx="6" fill="#2f5d4e"/>
+    <rect x="666" y="180" width="172" height="26" rx="6" fill="#2f5d4e"/>
+    <rect x="666" y="216" width="116" height="26" rx="6" fill="#2f5d4e"/>
+    <rect x="666" y="252" width="172" height="26" rx="6" fill="#2f5d4e"/>
+    <text class="sub" x="666" y="300">adapted to one set of tokens</text>
+    <line x1="666" y1="316" x2="838" y2="316" stroke="#e2dbc9" stroke-width="1"/>
+    <text class="big" x="666" y="338">runs, floor checked</text>
+    <circle cx="838" cy="126" r="13" fill="#2f5d4e"/>
+    <path d="M832 126 L 836 131 L 845 121" fill="none" stroke="#fbf9f3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>
