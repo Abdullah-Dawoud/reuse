@@ -18,11 +18,10 @@ Its second job is legal: on client work the licence check is what keeps GPL code
 npx skills add Abdullah-Dawoud/reuse
 ```
 
-That lands the skill in `~/.claude/skills/reuse` (add `-g` for a global install, leave it off to install into the current project's `.claude/skills/`). To place it by hand instead:
+That installs the skill into your agent's skills directory (add `-g` to install for the whole user rather than the current project). To place it by hand instead, clone it into that directory:
 
 ```bash
-git clone https://github.com/Abdullah-Dawoud/reuse ~/.claude/skills/reuse
-```
+git clone https://github.com/Abdullah-Dawoud/reuse <skills-directory>/reuse
 
 ## Use
 
