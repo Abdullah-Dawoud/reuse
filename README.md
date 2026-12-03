@@ -36,6 +36,30 @@ Asked for a login page, it searches GitHub code search for a real one (`login`, 
 
 When every candidate is refused on licence, or nothing exists for that capability, it writes the page and says which repositories it found and why they did not fit.
 
+## What it costs and buys
+
+Measured on 3 December 2026: nine small build tasks, each run twice, once with this skill and once without it, on the same one-line prompt and the same validation bar. Fast mode, one agent per run, wall clock from task start to report. Times in seconds.
+
+| Task | Without | With reuse | Taken from GitHub |
+| --- | --- | --- | --- |
+| Login page | 38 | 98 | 250 of 329 lines |
+| Cart drawer | 81 | 139 | ~90 lines, two repos |
+| Admin data table | 38 | 119 | ~2,420 lines |
+| Dashboard | 39 | 61 | ~120 lines plus theme CSS |
+| Three-step form | 69 | 108 | ~110 lines |
+| Month calendar | 43 | 42 | FullCalendar, as a dependency |
+| Chat window | 38 | 49 | ~10 lines |
+| Landing page | 35 | 84 | ~330 lines |
+| Store with admin | 135 | 239 | ~130 lines |
+| **Total** | **516** | **939** | |
+
+- Every run with the skill took code from a real repository. No run without it did.
+- On tasks this small it also cost 82% more time, because searching and checking licences is work.
+- Lines written by hand came out about even (1,156 without, 1,388 with). The saving is not typing: it is that the result contains a few hundred to a few thousand lines of working, licensed implementation that nobody wrote this time.
+- Five candidates were refused on licence during the runs: one LGPL, three with no LICENSE file, one with images whose licence could not be established.
+
+What this does not measure: quality, and anything bigger than a one-sitting build. It is one run per cell, the line counts are the agent's own estimates, and the times include model latency.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
