@@ -86,7 +86,7 @@ cp <skill-dir>/template/security.js <project>/src/security.js
 cp <skill-dir>/template/security.test.js <project>/test/security.test.js
 ```
 
-The template carries, already wired: security headers (CSP, X-Frame-Options, nosniff), HttpOnly Secure SameSite cookie helpers, double-submit CSRF that fails closed, a rate limiter for the endpoints that can be guessed, scrypt password hashing, and a bootstrap admin whose random password is generated per deployment and written once to `data/admin-password.txt` (mode 600). The template never prints that password: terminal output ends up in your transcript, so read the file when you need to sign in and never echo, paste or copy its value. Wire its middleware into the server first, then build the routes inside it. Run `node --test test/security.test.js` and keep it green.
+The template carries, already wired: security headers (CSP, X-Frame-Options, nosniff), HttpOnly Secure SameSite cookie helpers, double-submit CSRF that fails closed, a rate limiter for the endpoints that can be guessed, scrypt password hashing, and a bootstrap admin whose random password is generated per deployment and written once to `data/admin-password.txt` (mode 600) for the person running the deployment to open. The template never prints it, and the value is never read, printed, echoed, pasted or copied into a message: it is the deployment's secret, not yours. Wire its middleware into the server first, then build the routes inside it. Run `node --test test/security.test.js` and keep it green.
 
 On top of the template, check the whole project once it runs:
 
