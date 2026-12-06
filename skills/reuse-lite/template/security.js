@@ -86,7 +86,8 @@ function verifyPassword(pw, stored) {
   return got.length === want.length && crypto.timingSafeEqual(got, want);
 }
 
-// 6. First-run admin: password from ADMIN_PASSWORD, else random, printed once and saved to data/admin-password.txt.
+// 6. First-run admin: password from ADMIN_PASSWORD, else random and written once to data/admin-password.txt (mode 600).
+// The value is never printed: stdout is logged, piped and captured into agent transcripts, so the file is the only way out.
 // Returns { password, hash, generated }. Store only the hash in the database.
 function bootstrapAdmin(dataDir = 'data') {
   let password = process.env.ADMIN_PASSWORD, generated = false;
@@ -94,8 +95,9 @@ function bootstrapAdmin(dataDir = 'data') {
     password = crypto.randomBytes(12).toString('base64url');
     generated = true;
     fs.mkdirSync(dataDir, { recursive: true });
-    fs.writeFileSync(path.join(dataDir, 'admin-password.txt'), password + '\n', { mode: 0o600 });
-    console.log('Admin password (shown once, also saved in ' + path.join(dataDir, 'admin-password.txt') + '): ' + password);
+    const file = path.join(dataDir, 'admin-password.txt');
+    fs.writeFileSync(file, password + '\n', { mode: 0o600 });
+    console.log('Admin password written to ' + file + ' (mode 600). Open that file to read it; it is not printed here.');
   }
   return { password, hash: hashPassword(password), generated };
 }
