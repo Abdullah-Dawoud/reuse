@@ -2,7 +2,9 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const http = require('node:http');
-const s = require('./security.js');
+const path = require('node:path');
+// SKILL.md puts this test in test/ and security.js in src/, so look in both places.
+const s = require(require('node:fs').existsSync(path.join(__dirname, 'security.js')) ? './security.js' : '../src/security.js');
 function app(handlers) { // tiny harness: runs middleware chain over plain http
   return http.createServer((req, res) => {
     let body = '';
