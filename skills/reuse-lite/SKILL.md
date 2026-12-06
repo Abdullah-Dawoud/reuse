@@ -53,7 +53,7 @@ sh <skill-dir>/scripts/study.sh /tmp/repos/<name>
 
 It prints the layout, the manifest, the routes, the heads of the key files and the tests. Read that output, then read the block's own files in full: the component or module, its styles, its hooks and helpers, its types, its tests. You cannot adapt what you have not read.
 
-While the files are open, check them for what should not ship: eval, unsanitised HTML, requests to unknown hosts, install hooks, and hard-coded credentials. Find credentials with a pattern search that lists only file names or line numbers (for example `grep -rIlE '(api_?key|secret|token|passw(or)?d)[^a-z]{0,4}[:=]' <repo>`), and never open, print or copy a value that looks like a key, token or password. Never reuse a secret you find; leave it out and name the file in your report.
+While the files are open, check them for what should not ship: eval, unsanitised HTML, requests to unknown hosts, install hooks, and hard-coded credentials. Find credentials with a pattern search that prints file names only, never matching lines and never a value (for example `grep -rIlE '(api_?key|secret|token|passw(or)?d)[^a-z]{0,4}[:=]' <repo>`). Never open the file at a match, and never print, echo, copy or paste what looks like a key, token or password. A secret you find is named by file and line only, never reused, and a file that carries a hard-coded secret does not come into the project: take that block from elsewhere, or move the value to configuration.
 
 ## Extract the block and edit in place
 
@@ -76,7 +76,7 @@ cp <skill-dir>/template/security.js <project>/src/security.js
 cp <skill-dir>/template/security.test.js <project>/test/security.test.js
 ```
 
-The template carries, already wired: security headers (CSP, X-Frame-Options, nosniff), HttpOnly Secure SameSite cookie helpers, double-submit CSRF that fails closed, a rate limiter for the endpoints that can be guessed, scrypt password hashing, and a bootstrap admin with a random password generated per deployment, printed once and saved mode 600. Wire its middleware into the server first, then build the routes inside it. Run `node --test test/security.test.js` and keep it green.
+The template carries, already wired: security headers (CSP, X-Frame-Options, nosniff), HttpOnly Secure SameSite cookie helpers, double-submit CSRF that fails closed, a rate limiter for the endpoints that can be guessed, scrypt password hashing, and a bootstrap admin whose random password is generated per deployment and written once to `data/admin-password.txt` (mode 600). The template never prints that password: terminal output ends up in your transcript, so read the file when you need to sign in and never echo, paste or copy its value. Wire its middleware into the server first, then build the routes inside it. Run `node --test test/security.test.js` and keep it green.
 
 On top of the template, check the whole project once it runs:
 
