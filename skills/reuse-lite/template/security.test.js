@@ -36,10 +36,16 @@ test('headers, csrf, rate limit, passwords', async () => {
   srv.closeAllConnections(); srv.close();
   const h = s.hashPassword('pw1'); assert.ok(s.verifyPassword('pw1', h)); assert.ok(!s.verifyPassword('pw2', h)); assert.ok(!s.verifyPassword('x', 'garbage'));
 });
-test('bootstrapAdmin random password and file', () => {
-  const dir = require('node:fs').mkdtempSync(require('node:os').tmpdir() + '/adm-'); delete process.env.ADMIN_PASSWORD;
-  const a = s.bootstrapAdmin(dir); assert.ok(a.generated && a.password.length >= 12); assert.ok(s.verifyPassword(a.password, a.hash));
-  assert.equal(require('node:fs').readFileSync(dir + '/admin-password.txt', 'utf8').trim(), a.password);
+test('bootstrapAdmin: random password, mode 600 file, never printed', () => {
+  const fs = require('node:fs');
+  const dir = fs.mkdtempSync(require('node:os').tmpdir() + '/adm-'); delete process.env.ADMIN_PASSWORD;
+  const printed = []; const log = console.log; console.log = (...a) => printed.push(a.join(' '));
+  let a; try { a = s.bootstrapAdmin(dir); } finally { console.log = log; }
+  assert.ok(a.generated && a.password.length >= 12); assert.ok(s.verifyPassword(a.password, a.hash));
+  const file = dir + '/admin-password.txt';
+  assert.equal(fs.readFileSync(file, 'utf8').trim(), a.password);
+  assert.equal(fs.statSync(file).mode & 0o777, 0o600);
+  assert.ok(!printed.join('\n').includes(a.password), 'the password must never be printed');
 });
 test('errorHandler maps errors with no leak', () => {
   const out = []; const res = { headersSent: false, setHeader() {}, end: (b) => out.push([res.statusCode, b]) };
