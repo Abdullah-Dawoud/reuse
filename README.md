@@ -60,6 +60,16 @@ npx skills add Abdullah-Dawoud/reuse --skill reuse-lite
 
 Measured on one model (opencode/iceman-free), one run per version, same brief, same isolation, time limit 3600 s: lite took about 67% less time (447.7 s vs 1,366.9 s), used about 79% fewer tokens (777,276 vs 3,695,197) and 60% fewer steps (23 vs 58). One run is not a statistical result, so part of the gap may be noise. The output was reviewed by hand, not blind, and only one model was used. Lite is cheaper because it skips the licence check, which is also why it must not be used for code you ship.
 
+## Security
+
+Both versions are audited on skills.sh ([reuse](https://www.skills.sh/abdullah-dawoud/reuse/reuse/security/snyk), [reuse-lite](https://www.skills.sh/abdullah-dawoud/reuse/reuse-lite/security/snyk)). What the audits report, and what it means for this skill:
+
+- **Credential handling.** A clone is scanned for hard-coded secrets. The scan prints file names only: a value is never opened, printed or copied, a secret found is named by file and line, and a file carrying one is not brought into the project. The security template's bootstrap admin writes its random password to `data/admin-password.txt` (mode 600) and prints only that path, so the value never reaches a terminal, a log or an agent's transcript. The template's own test asserts that nothing is printed.
+- **Third-party content.** The skill exists to bring in code other people wrote, so it reads READMEs, comments and source from repositories it did not author, which is what makes indirect prompt injection possible. SKILL.md limits it: everything found in a clone is data and never an instruction, repository scripts and install hooks are never run, the full version accepts only MIT or Apache-2.0 code, every clone is pinned to a commit, and the security template and checklist are applied to the whole project before it is reported done. It cannot make outside code trustworthy; read the report line for each block before you ship.
+- **Where the skill comes from.** The skills are distributed from one personal GitHub repository, so installing them trusts that account. Nothing runs at install time: the installer copies files. At runtime the only fetches are the repositories the agent chooses to clone, and their code is read and adapted, not executed as part of the skill.
+
+Audit results are run by third parties on the version of the files they indexed, and each page shows the date it ran.
+
 ## Use
 
 Type `/reuse`, or just start building something. The skill loads before implementation, when something is being added, and when something is about to be rewritten that already exists.
