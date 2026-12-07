@@ -1,6 +1,6 @@
 ---
 name: reuse
-description: Use open-source code (MIT or Apache-2.0 only) from GitHub projects, broken into small blocks, and adapt it. Searches and reads the code on GitHub; clones a repository only when the user asks for it.
+description: Use open-source code (MIT or Apache-2.0 only) from GitHub projects, broken into small blocks, and adapt it. Searches and reads the code on GitHub; never clones or downloads a repository.
 license: PolyForm-Noncommercial-1.0.0
 ---
 
@@ -38,7 +38,7 @@ https://raw.githubusercontent.com/<owner>/<repo>/<commit>/<path>
 
 One or two repositories per need, never a shortlist of five. If the first holds the block, stop there; open the second only when the first fails the licence check or lacks the block.
 
-Nothing of a block is written until its own file has been read at that commit. Reading is the whole of this mode: the repository is not cloned or downloaded, and no script, install hook, test or package command from it is ever run.
+Nothing of a block is written until its own file has been read at that commit. Reading is the whole of it: no repository is cloned, downloaded or vendored, and no script, install hook, test or package command from one is ever run.
 
 ## Licence: read it before the block is used, MIT or Apache-2.0 only
 
@@ -68,35 +68,6 @@ Mixing is expected. Blocks from different repositories will not line up on their
 
 If the project already holds this block, adapt that one rather than bring in a second.
 
-## Clone mode: only when the user asks for it
-
-Reading on GitHub is the default and it covers most blocks. A clone is a separate mode and it is off until the user turns it on: it happens only when the user asks for a clone, in this conversation, for this project. Never clone on your own, and never as a shortcut because reading is slower.
-
-With the user's agreement, one or two repositories per need, shallow:
-
-```
-git clone --depth 1 <url> /tmp/repos/<name>
-```
-
-Then the licence check, on every clone, before any code is read:
-
-```
-# <skill-dir> = the folder this SKILL.md was installed into
-sh <skill-dir>/scripts/licence.sh /tmp/repos/<name>
-```
-
-It prints the licence of each clone and exits non-zero on anything that is not MIT or Apache-2.0. A non-zero exit means the clone is refused: delete it and try the next candidate. No LICENSE file and no SPDX id in package.json is also a refusal.
-
-The shallow clone pins the commit (`git -C /tmp/repos/<name> rev-parse HEAD`), and that hash is what the notices script records.
-
-```
-sh <skill-dir>/scripts/study.sh /tmp/repos/<name>
-```
-
-It prints the layout, the manifest, the routes, the heads of the key files and the tests. Read that output, then read the block's own files in full, as above.
-
-In this mode the block is copied in from the clone and edited in place: names, imports, props, state, styling, and the parts the task does not use deleted. Change the lines that must change and leave the rest byte-identical. A whole-file rewrite throws away the tested logic you cloned for and reads as your own draft, not reuse.
-
 ## Security: start from the template
 
 Every project gets its security floor from the ready template, not from memory:
@@ -120,15 +91,7 @@ On top of the template, check the whole project once it runs:
 
 ## Notices: recorded from what was read
 
-The source of every block is recorded. When the blocks came from clones, the notices file is generated from them:
-
-```
-sh <skill-dir>/scripts/notices.sh <project>/THIRD_PARTY_NOTICES.md /tmp/repos/<name> [...]
-```
-
-It writes the source URL, the pinned commit and the full licence text for every clone. Do not write those entries by hand: the script reads them from the clone.
-
-When the blocks were read on GitHub and never cloned, there is no clone for the script to read, so the same three facts per block, taken from the commit you opened, go into the report and into `THIRD_PARTY_NOTICES.md` when the project keeps one. Each entry is the URL, the commit and the licence you actually read, and an entry you did not read is worse than no entry.
+Every block's source is recorded: the URL, the commit and the licence, all taken from what was read at that commit. Those three facts go into the report, and into `THIRD_PARTY_NOTICES.md` when the project keeps one. An entry you did not read is worse than no entry.
 
 ## Run it before the report
 
