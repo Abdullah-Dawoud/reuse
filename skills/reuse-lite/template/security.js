@@ -89,6 +89,10 @@ function verifyPassword(pw, stored) {
 // 6. First-run admin: password from ADMIN_PASSWORD, else random and written once to data/admin-password.txt (mode 600).
 // The value is never printed: stdout is logged, piped and captured into agent transcripts, so the file is the only way out.
 // Returns { password, hash, generated }. Store only the hash in the database.
+function announcePasswordFile(file) {
+  // Prints the path only. This function never receives the value, so no credential can reach stdout from here.
+  console.log('Admin password written to ' + file + ' (mode 600). Open that file to read it; it is not printed here.');
+}
 function bootstrapAdmin(dataDir = 'data') {
   let password = process.env.ADMIN_PASSWORD, generated = false;
   if (!password) {
@@ -97,7 +101,7 @@ function bootstrapAdmin(dataDir = 'data') {
     fs.mkdirSync(dataDir, { recursive: true });
     const file = path.join(dataDir, 'admin-password.txt');
     fs.writeFileSync(file, password + '\n', { mode: 0o600 });
-    console.log('Admin password written to ' + file + ' (mode 600). Open that file to read it; it is not printed here.');
+    announcePasswordFile(file);
   }
   return { password, hash: hashPassword(password), generated };
 }
