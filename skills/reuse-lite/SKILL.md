@@ -1,6 +1,6 @@
 ---
 name: reuse-lite
-description: Fast, local-only variant of reuse. Uses open-source code from GitHub projects, broken into small blocks, and adapts it, with no licence check. Searches and reads the code on GitHub; clones a repository only when the user asks for it. Not for sale or distribution.
+description: Fast, local-only variant of reuse. Uses open-source code from GitHub projects, broken into small blocks, and adapts it, with no licence check. Searches and reads the code on GitHub; never clones or downloads a repository. Not for sale or distribution.
 license: PolyForm-Noncommercial-1.0.0
 ---
 
@@ -38,7 +38,7 @@ https://raw.githubusercontent.com/<owner>/<repo>/<commit>/<path>
 
 One or two repositories per need, never a shortlist of five. If the first holds the block, stop there; open the second only when the first lacks the block.
 
-Nothing of a block is written until its own file has been read at that commit. Reading is the whole of this mode: the repository is not cloned or downloaded, and no script, install hook, test or package command from it is ever run.
+Nothing of a block is written until its own file has been read at that commit. Reading is the whole of it: no repository is cloned, downloaded or vendored, and no script, install hook, test or package command from one is ever run.
 
 ## Lite: no licence check
 
@@ -63,27 +63,6 @@ After it is written, the block has to look like it was written here: the project
 Mixing is expected. Blocks from different repositories will not line up on their own: one data shape, the project's, converted at the boundary; one styling surface; one naming scheme; one way of handling loading and errors. A block that only fits after you change three other things around it is not the best block for that need.
 
 If the project already holds this block, adapt that one rather than bring in a second.
-
-## Clone mode: only when the user asks for it
-
-Reading on GitHub is the default and it covers most blocks. A clone is a separate mode and it is off until the user turns it on: it happens only when the user asks for a clone, in this conversation, for this project. Never clone on your own, and never as a shortcut because reading is slower.
-
-With the user's agreement, one or two repositories per need, shallow:
-
-```
-git clone --depth 1 <url> /tmp/repos/<name>
-```
-
-The shallow clone pins the commit (`git -C /tmp/repos/<name> rev-parse HEAD`), and that hash is what the report records.
-
-```
-# <skill-dir> = the folder this SKILL.md was installed into
-sh <skill-dir>/scripts/study.sh /tmp/repos/<name>
-```
-
-It prints the layout, the manifest, the routes, the heads of the key files and the tests. Read that output, then read the block's own files in full, as above.
-
-In this mode the block is copied in from the clone and edited in place: names, imports, props, state, styling, and the parts the task does not use deleted. Change the lines that must change and leave the rest byte-identical. A whole-file rewrite throws away the tested logic you cloned for and reads as your own draft, not reuse.
 
 ## Security: start from the template
 
